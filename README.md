@@ -26,7 +26,7 @@ A [MediaWiki](https://www.mediawiki.org/) extension that modernises the faceted-
 
 | Dependency | Minimum version | Notes |
 |------------|-----------------|-------|
-| [MediaWiki](https://www.mediawiki.org/wiki/Download) | **1.39** | Uses `HookHandlers` registration; config is read via `OutputPage::getConfig()` so no service wiring is required |
+| [MediaWiki](https://www.mediawiki.org/wiki/Download) | **1.43** | Uses `HookHandlers` registration; config is read via `OutputPage::getConfig()` so no service wiring is required |
 | [Cargo](https://www.mediawiki.org/wiki/Extension:Cargo) | **>= 3.0** | Provides `Special:Drilldown` and the `.drilldown-filters` / `.drilldown-results` DOM class names this extension targets. These are an undocumented contract; a browser console warning identifies missing selectors if Cargo changes them. |
 | PHP | **7.4+** | Compatible with PHP 7.4 and 8.x |
 
