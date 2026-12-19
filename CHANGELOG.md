@@ -5,10 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-18
+
 ### Changed
 
 - MediaWiki 1.47 compatibility: use namespaced `MediaWiki\Title\Title` and
   `MediaWiki\Category\Category` (the global aliases are removed in 1.47).
+- Minimum MediaWiki is now 1.43 (`extension.json` requires `>= 1.43.0`). Tested on
+  MediaWiki 1.43 and 1.47.
 - **Relicensed from MIT to GPL-2.0-or-later**, matching MediaWiki and the other
   Saintapedia extensions. Releases up to 0.6.3 remain available under MIT.
 

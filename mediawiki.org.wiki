@@ -5,10 +5,10 @@
 | description     = Modern sidebar layout, filter chips, collapsible sections, and mobile toggle for Cargo Special:Drilldown
 | author          = [[User:PhotographerTom|Tom O'Neill]], Saintapedia contributors
 | maintainer      = [[User:PhotographerTom|Tom O'Neill]]
-| version         = 0.6.3
-| update          = 2026-08-19
+| version         = 0.7.0
+| update          = 2026-12-18
 | mediawiki       = 1.43+
-| php             = 7.4+
+| php             = 8.1+
 | needs-updatephp = No
 | license         = GPL-2.0-or-later
 | download        = {{GithubDownload|Saintapedia|SaintapediaDrilldown}}
@@ -155,7 +155,5 @@ Sidebar width can also be overridden in CSS:
 * {{ll|Extension:Cargo|Cargo}} — required; provides Special:Drilldown
 * {{ll|Extension:Cargo/Browsing_data|Cargo: Browsing data}}
 * [https://github.com/Saintapedia/SaintapediaDrilldown/issues Issue tracker]
-
-{{Used by}}
 
 [[Category:Extensions by Saintapedia{{#translation:}}]]
