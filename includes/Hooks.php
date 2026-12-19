@@ -12,10 +12,12 @@ namespace MediaWiki\Extension\SaintapediaDrilldown;
 
 use CargoUtils;
 use ExtensionRegistry;
+use MediaWiki\Category\Category;
 use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\SpecialPage\Hook\SpecialPageBeforeExecuteHook;
+use MediaWiki\Title\Title;
 
 class Hooks implements BeforePageDisplayHook, SpecialPageBeforeExecuteHook {
 
@@ -294,7 +296,7 @@ class Hooks implements BeforePageDisplayHook, SpecialPageBeforeExecuteHook {
 		// newFromText (not makeTitleSafe) so a categoryName that already
 		// includes "Category:" (easy to paste from a URL) isn't double-prefixed
 		// into an unmatchable "Category:Category:…" title.
-		$categoryTitle = \Title::newFromText( $categoryName, NS_CATEGORY );
+		$categoryTitle = Title::newFromText( $categoryName, NS_CATEGORY );
 		if ( $categoryTitle === null || $categoryTitle->getNamespace() !== NS_CATEGORY ) {
 			LoggerFactory::getInstance( 'SaintapediaDrilldown' )->warning(
 				'hiddenTableCategory {name} is not a valid category name; no tables will be hidden.',
@@ -323,13 +325,13 @@ class Hooks implements BeforePageDisplayHook, SpecialPageBeforeExecuteHook {
 	}
 
 	/**
-	 * @param \Title $categoryTitle
+	 * @param Title $categoryTitle
 	 * @return string[]
 	 */
-	private function computeHiddenTables( \Title $categoryTitle ): array {
+	private function computeHiddenTables( Title $categoryTitle ): array {
 		// One query: page IDs of every page in the flagged category.
 		$memberPageIds = [];
-		foreach ( \Category::newFromTitle( $categoryTitle )->getMembers() as $memberTitle ) {
+		foreach ( Category::newFromTitle( $categoryTitle )->getMembers() as $memberTitle ) {
 			$memberPageIds[ $memberTitle->getArticleID() ] = true;
 		}
 		if ( !$memberPageIds ) {
